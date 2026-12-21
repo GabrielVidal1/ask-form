@@ -75,6 +75,13 @@ its flag table and the proxy limits (poll hold, body sizes) must follow
 
 ## Working on it
 
+- Shipping: by a pull request on GitHub (`GabrielVidal1/ask-form`), never on
+  Gitea — `git.gabvdl.xyz/gabrielvidal/ask-form` is a read-only mirror (a push,
+  `commit-project`, `open-pr` or `tea pr` there fails with 403). Commit on a
+  branch, `git push https://github.com/GabrielVidal1/ask-form.git HEAD:<branch>`
+  (`gh auth setup-git` if it asks for credentials), then
+  `gh pr create -R GabrielVidal1/ask-form --base main --head <branch>`; CI runs
+  on the PR and Gabriel merges it.
 - `make test` (vet + tests), `make build`, `make install` (→ `~/go/bin`),
   `make dist` (every release binary + `checksums.txt` into `dist/`).
 - CI (`.github/workflows/ci.yml`): gofmt, vet, `go test -race`, `make dist`.
